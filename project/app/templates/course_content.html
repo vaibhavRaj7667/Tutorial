@@ -1,0 +1,256 @@
+{% extends "home.html" %}
+
+{% block content %}
+<div class="course-container">
+    
+    <div class="course-grid">
+        <main class="main-content">
+            <div class="tutorial-card">
+                <div class="tutorial-header">
+                    <h2 class="tutorial-title">{{ tutorials.tutorial_title }}</h2>
+                </div>
+                <div class="tutorial-body">
+                    <p class="tutorial-description">{{ tutorials.tutorial_description }}</p>
+                    <div class="tutorial-content">
+                        {{ tutorials.tutorial_content | safe }}
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">Other articles</h3>
+
+                {% if all_data %}
+                <ul class="sidebar-list">
+                    {% for t in all_data %}
+                    <li class="sidebar-item">
+                        <a
+                            class="sidebar-link {% if t.id == tutorials.id %}active{% endif %}"
+                            href="{% url 'course_content' tutorials.tutorial_series.id t.tutorial_slug %}"
+                        >
+                            <span class="sidebar-link-title">{{ t.tutorial_title }}</span>
+                            <span class="sidebar-link-cta">Open</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="muted">No other articles available.</p>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+
+</div>
+
+<style>
+.course-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* layout */
+.course-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+    align-items: start;
+}
+
+/* main card (existing styles kept) */
+.tutorial-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tutorial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.tutorial-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 25px 30px;
+    color: white;
+}
+
+.tutorial-title {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.tutorial-body {
+    padding: 30px;
+}
+
+.tutorial-description {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tutorial-content {
+    color: #333;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.tutorial-content h1,
+.tutorial-content h2,
+.tutorial-content h3 {
+    color: #2c3e50;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.tutorial-content p {
+    margin-bottom: 15px;
+}
+
+.tutorial-content code {
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #e83e8c;
+}
+
+.tutorial-content pre {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    border-left: 4px solid #667eea;
+}
+
+/* sidebar styles */
+.sidebar {
+    position: relative;
+}
+
+.sidebar-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar-title {
+    margin: 0 0 12px 0;
+    font-size: 1.05rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.sidebar-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-item {
+    margin: 0;
+}
+
+.sidebar-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #344050;
+    background: linear-gradient(180deg, #fbfbfc 0%, #ffffff 100%);
+    border: 1px solid #eef1f5;
+    transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.12s ease;
+    font-size: 0.95rem;
+}
+
+.sidebar-link:hover {
+    background: #f3f6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(102,126,234,0.08);
+}
+
+.sidebar-link .sidebar-link-cta {
+    font-size: 0.85rem;
+    color: #667eea;
+    background: rgba(102,126,234,0.08);
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+.sidebar-link.active,
+.sidebar-link.active:hover {
+    background: linear-gradient(90deg, rgba(102,126,234,0.08), rgba(118,75,162,0.03));
+    border-color: rgba(102,126,234,0.25);
+    box-shadow: 0 8px 20px rgba(102,126,234,0.07);
+}
+
+/* muted fallback */
+.muted {
+    color: #888;
+    font-size: 0.95rem;
+}
+
+/* responsive */
+@media (max-width: 992px) {
+    .course-grid {
+        grid-template-columns: 1fr 260px;
+    }
+}
+
+@media (max-width: 768px) {
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        order: 2;
+    }
+
+    .tutorial-card {
+        order: 1;
+    }
+
+    .sidebar-card {
+        position: static;
+        margin-top: 12px;
+    }
+    
+    .course-container {
+        padding: 15px;
+    }
+    
+    .tutorial-header {
+        padding: 20px;
+    }
+    
+    .tutorial-title {
+        font-size: 1.5rem;
+    }
+    
+    .tutorial-body {
+        padding: 20px;
+    }
+}
+</style>
+{% endblock %}
